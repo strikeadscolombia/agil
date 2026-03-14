@@ -1,119 +1,87 @@
-import { TextField, Select, MenuItem, FormControl, InputLabel, Box, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
-/**
- * AgilInput — standard text field
- */
-export function AgilInput({ label, placeholder, value, onChange, type = 'text', error, helperText, startAdornment, endAdornment, fullWidth = true, sx = {} }) {
+export function AgilInput({ label, placeholder, value, onChange, type = 'text', error, helperText, startIcon, endIcon, fullWidth = true, disabled, sx = {} }) {
   return (
-    <TextField
-      label={label}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      type={type}
-      error={error}
-      helperText={helperText}
-      fullWidth={fullWidth}
-      variant="outlined"
-      InputProps={{ startAdornment, endAdornment }}
-      sx={{
-        '& .MuiOutlinedInput-root': {
-          borderRadius: 'var(--radius-md)',
-          background: 'var(--surface-overlay)',
-          fontFamily: 'var(--font-sans)',
-          '& fieldset': { borderColor: 'var(--border-default)' },
-          '&:hover fieldset': { borderColor: 'var(--border-accent)' },
-          '&.Mui-focused fieldset': { borderColor: 'var(--accent)' },
-          '&.Mui-error fieldset': { borderColor: 'var(--danger)' },
-        },
-        '& .MuiInputLabel-root': { color: 'var(--text-secondary)' },
-        '& .MuiInputLabel-root.Mui-focused': { color: 'var(--accent-light)' },
-        '& .MuiInputBase-input': { color: 'var(--text-primary)', fontFamily: 'var(--font-sans)' },
-        '& .MuiFormHelperText-root': { fontFamily: 'var(--font-sans)' },
-        '& .MuiFormHelperText-root.Mui-error': { color: 'var(--danger)' },
-        ...sx,
-      }}
-    />
-  );
-}
-
-/**
- * AgilSelect — dropdown select
- */
-export function AgilSelect({ label, value, onChange, options = [], fullWidth = true, sx = {} }) {
-  return (
-    <FormControl fullWidth={fullWidth} sx={sx}>
-      <InputLabel sx={{ color: 'var(--text-secondary)', '&.Mui-focused': { color: 'var(--accent-light)' } }}>
-        {label}
-      </InputLabel>
-      <Select
-        value={value}
-        onChange={onChange}
-        label={label}
-        sx={{
-          borderRadius: 'var(--radius-md)',
-          background: 'var(--surface-overlay)',
-          color: 'var(--text-primary)',
-          fontFamily: 'var(--font-sans)',
-          '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border-default)' },
-          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border-accent)' },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent)' },
-          '& .MuiSelect-icon': { color: 'var(--text-muted)' },
-        }}
-        MenuProps={{
-          PaperProps: {
-            sx: {
-              background: 'var(--surface-raised)',
-              border: '1px solid var(--border-default)',
-              borderRadius: 'var(--radius-md)',
-              '& .MuiMenuItem-root': {
-                fontFamily: 'var(--font-sans)',
-                color: 'var(--text-primary)',
-                '&:hover': { background: 'var(--surface-overlay)' },
-                '&.Mui-selected': { background: 'rgba(200,120,232,0.15)' },
-              },
-            },
-          },
-        }}
-      >
-        {options.map(opt => (
-          <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>
-        ))}
-      </Select>
-    </FormControl>
-  );
-}
-
-/**
- * AgilAmountInput — large currency amount input
- */
-export function AgilAmountInput({ value, onChange, currency = 'USD', subLabel, label }) {
-  return (
-    <Box>
-      {label && <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)', mb: 1 }}>{label}</Typography>}
-      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px', width: fullWidth ? '100%' : 'auto', ...sx }}>
+      {label && (
+        <Typography sx={{ fontSize: '13px', fontWeight: 500, color: error ? 'var(--danger)' : 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>
+          {label}
+        </Typography>
+      )}
+      <Box sx={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+        {startIcon && (
+          <Box sx={{ position: 'absolute', left: '14px', display: 'flex', alignItems: 'center', color: error ? 'var(--danger)' : 'var(--text-muted)', pointerEvents: 'none', zIndex: 1 }}>
+            {startIcon}
+          </Box>
+        )}
         <input
+          type={type}
+          placeholder={placeholder}
           value={value}
           onChange={onChange}
+          disabled={disabled}
           style={{
-            fontSize: '32px', fontWeight: 700, fontFamily: 'var(--font-mono)',
-            background: 'transparent', border: 'none',
-            borderBottom: '2px solid var(--border-default)',
-            color: 'var(--text-primary)', outline: 'none', width: '100%',
-            padding: '8px 0', letterSpacing: '-0.5px',
-            transition: 'border-color 0.15s',
+            width: '100%',
+            padding: startIcon ? '12px 14px 12px 44px' : '12px 14px',
+            background: 'var(--surface-overlay)',
+            border: `1.5px solid ${error ? 'var(--danger)' : 'var(--border-default)'}`,
+            borderRadius: 'var(--radius-md)',
+            color: 'var(--text-primary)',
+            fontFamily: 'var(--font-sans)',
+            fontSize: '15px',
+            outline: 'none',
+            transition: 'border-color 0.15s, box-shadow 0.15s',
+            opacity: disabled ? 0.5 : 1,
           }}
+          onFocus={e => { e.target.style.borderColor = 'var(--accent)'; e.target.style.boxShadow = '0 0 0 3px var(--accent-glow)'; }}
+          onBlur={e => { e.target.style.borderColor = error ? 'var(--danger)' : 'var(--border-default)'; e.target.style.boxShadow = 'none'; }}
+        />
+      </Box>
+      {helperText && (
+        <Typography sx={{ fontSize: '12px', color: error ? 'var(--danger)' : 'var(--text-muted)', fontFamily: 'var(--font-sans)' }}>
+          {helperText}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
+export function AgilSelect({ label, value, onChange, options = [], fullWidth = true, sx = {} }) {
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px', width: fullWidth ? '100%' : 'auto', ...sx }}>
+      {label && (
+        <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>
+          {label}
+        </Typography>
+      )}
+      <Box sx={{ position: 'relative' }}>
+        <select value={value} onChange={onChange}
+          style={{ width: '100%', padding: '12px 40px 12px 14px', background: 'var(--surface-overlay)', border: '1.5px solid var(--border-default)', borderRadius: 'var(--radius-md)', color: 'var(--text-primary)', fontFamily: 'var(--font-sans)', fontSize: '15px', outline: 'none', appearance: 'none', cursor: 'pointer' }}
+          onFocus={e => { e.target.style.borderColor = 'var(--accent)'; e.target.style.boxShadow = '0 0 0 3px var(--accent-glow)'; }}
+          onBlur={e => { e.target.style.borderColor = 'var(--border-default)'; e.target.style.boxShadow = 'none'; }}
+        >
+          {options.map(opt => <option key={opt.value} value={opt.value} style={{ background: 'var(--surface-raised)' }}>{opt.label}</option>)}
+        </select>
+        <Box sx={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: 'var(--text-muted)' }}>▾</Box>
+      </Box>
+    </Box>
+  );
+}
+
+export function AgilAmountInput({ value, onChange, currency = 'USD', subLabel, label }) {
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      {label && <Typography sx={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>{label}</Typography>}
+      <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+        <input value={value} onChange={onChange}
+          style={{ fontSize: '32px', fontWeight: 700, fontFamily: 'var(--font-mono)', background: 'transparent', border: 'none', borderBottom: '2px solid var(--border-default)', color: 'var(--text-primary)', outline: 'none', width: '100%', padding: '8px 0', letterSpacing: '-0.5px', transition: 'border-color 0.15s' }}
           onFocus={e => e.target.style.borderBottomColor = 'var(--accent)'}
           onBlur={e => e.target.style.borderBottomColor = 'var(--border-default)'}
           placeholder="0"
         />
-        <Typography sx={{ fontFamily: 'var(--font-mono)', fontSize: '16px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-          {currency}
-        </Typography>
+        <Typography sx={{ fontFamily: 'var(--font-mono)', fontSize: '16px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{currency}</Typography>
       </Box>
-      {subLabel && (
-        <Typography sx={{ fontSize: '12px', color: 'var(--text-muted)', mt: 0.5 }}>{subLabel}</Typography>
-      )}
+      {subLabel && <Typography sx={{ fontSize: '12px', color: 'var(--text-muted)' }}>{subLabel}</Typography>}
     </Box>
   );
 }
