@@ -2,45 +2,34 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-      branches: [main]
-        workflow_dispatch:
+    branches: [main]
+  workflow_dispatch:
 
-        permissions:
-          contents: write
-            pages: write
-              id-token: write
+permissions:
+  contents: write
 
-              jobs:
-                build-and-deploy:
-                    runs-on: ubuntu-latest
-                        steps:
-                              - name: Checkout
-                                      uses: actions/checkout@v4
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-                                            - name: Setup Node
-                                                    uses: actions/setup-node@v4
-                                                            with:
-                                                                      node-version: 20
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-                                                                            - name: Install dependencies
-                                                                                    run: npm install
-                                                                                            working-directory: agil-design-system-react
+      - name: Install
+        run: npm install
+        working-directory: agil-design-system-react
 
-                                                                                                  - name: Build
-                                                                                                          run: npm run build
-                                                                                                                  working-directory: agil-design-system-react
-                                                                                                                  
-                                                                                                                        - name: Deploy to GitHub Pages
-                                                                                                                                uses: peaceiris/actions-gh-pages@v3
-                                                                                                                                        with:
-                                                                                                                                                  github_token: ${{ secrets.GITHUB_TOKEN }}
-                                                                                                                                                            publish_dir: agil-design-system-react/distname: Deploy to GitHub Pages
-                                                                                                                                                            
-                                                                                                                                                            on:
-                                                                                                                                                              push:
-                                                                                                                                                                  branches: [main]
-                                                                                                                                                                    workflow_dispatch:
-                                                                                                                                                                    
-                                                                                                                                                                    permissions:
-                                                                                                                                                                      contents: write
-                                                                                                                                                                       
+      - name: Build
+        run: npm run build
+        working-directory: agil-design-system-react
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: agil-design-system-react/dist
