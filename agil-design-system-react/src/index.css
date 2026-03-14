@@ -1,0 +1,28 @@
+@import '@fontsource/dm-sans/300.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+
+:root {
+  --purple-950: #1A1530; --purple-900: #221D3A; --purple-800: #2D2550;
+  --purple-700: #3D3370; --purple-600: #4E4190; --purple-500: #6B5CB8;
+  --purple-400: #8B7FCC; --purple-300: #A99FD9; --purple-200: #C9C3E8;
+  --purple-100: #E4E1F5; --purple-50: #F2F0FB;
+  --accent: #C878E8; --accent-light: #E4AAFF; --accent-glow: rgba(200,120,232,0.25);
+  --success: #34C97B; --success-bg: rgba(52,201,123,0.12);
+  --danger: #F05656;  --danger-bg: rgba(240,86,86,0.12);
+  --warning: #F0A030; --warning-bg: rgba(240,160,48,0.12);
+  --info: #4AABE0;    --info-bg: rgba(74,171,224,0.12);
+  --surface-base: #1A1530; --surface-raised: #221D3A; --surface-overlay: #2D2550;
+  --text-primary: #F0EEFF; --text-secondary: #A99FD9; --text-muted: #6B5CB8; --text-inverse: #1A1530;
+  --border-subtle: rgba(169,159,217,0.12); --border-default: rgba(169,159,217,0.24); --border-accent: rgba(200,120,232,0.4);
+  --font-sans: 'DM Sans', sans-serif; --font-mono: 'DM Mono', monospace;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; font-family: var(--font-sans); background: var(--surface-base); color: var(--text-primary); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+.mono { font-family: var(--font-mono) !important; }
